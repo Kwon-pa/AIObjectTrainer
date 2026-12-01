@@ -5,6 +5,9 @@ let trainingData = [];
 let trainingLabels = [];
 let trainingClassNames = [];
 
+let currentCamera =
+    "user";
+
 let labels = [
 
     "Mug",
@@ -304,14 +307,17 @@ async function setupCamera() {
 
     try {
 
-        alert("setupCamera start");
+        //alert("setupCamera start");
 
         const stream =
             await navigator.mediaDevices.getUserMedia({
-                video:true
+                video: {
+                     facingMode:
+                       currentCamera
+                }
             });
 
-        alert("camera success");
+        //alert("camera success");
 
         webcamElement.srcObject = stream;
 
@@ -431,6 +437,38 @@ async function app() {
     document
         .getElementById("load")
         .onclick = loadModel;
+
+    document
+        .getElementById(
+            "switchCamera"
+        )
+        .onclick =
+        async () => {
+
+            currentCamera =
+                currentCamera ===
+                "user"
+                ?
+                "environment"
+                :
+                "user";
+
+            const stream =
+                webcamElement.srcObject;
+
+            if(stream) {
+
+                stream
+                    .getTracks()
+                    .forEach(
+                        track =>
+                            track.stop()
+                    );
+            }
+
+            await setupCamera();
+
+        };
 
     document
         .getElementById("addClass")
