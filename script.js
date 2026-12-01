@@ -468,7 +468,7 @@ async function app() {
                     :
                     "user";
 
-                    /*if(currentCamera === "user") {
+                    f(currentCamera === "user") {
 
                         webcamElement.style.transform =
                             "scaleX(-1)";
@@ -477,7 +477,8 @@ async function app() {
 
                         webcamElement.style.transform =
                             "scaleX(1)";
-                    }*/
+                    }
+
                 webcamElement.style.transform =
                     "scaleX(1)";
 
@@ -1119,9 +1120,29 @@ function cropROI() {
         webcamElement.videoHeight /
         videoRect.height;
 
-    const sx =
+    /*const sx =
         (roiRect.left - videoRect.left)
-        * scaleX;
+        * scaleX;*/
+
+    let sx;
+
+    if(currentCamera === "user") {
+
+        sx =
+            webcamElement.videoWidth -
+            (
+                (roiRect.left - videoRect.left)
+                * scaleX
+                +
+                sw
+            );
+
+    } else {
+
+        sx =
+            (roiRect.left - videoRect.left)
+            * scaleX;
+    }
 
     const sw =
         roiRect.width
