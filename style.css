@@ -58,6 +58,4 @@ video{
 #cropCanvas {
 
     border:2px solid red;
-
-    transform: scaleX(-1);
 }
