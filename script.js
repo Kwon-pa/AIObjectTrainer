@@ -1173,7 +1173,7 @@ function cropROI() {
         224
     );
 
-    cropCtx.save();
+    /*cropCtx.save();
 
     if(currentCamera === "user") {
 
@@ -1186,7 +1186,7 @@ function cropROI() {
             -1,
             1
         );
-    }
+    }*/
 
     cropCtx.drawImage(
         webcamElement,
@@ -1200,7 +1200,7 @@ function cropROI() {
         224
     );
 
-    cropCtx.restore();
+    //cropCtx.restore();
 
     return cropCanvas;
 }
