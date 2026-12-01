@@ -392,6 +392,15 @@ async function addExample(label) {
     ).innerText =
         text;
 
+    /*trainingData.push(
+        embedding.arraySync()
+    );
+
+    trainingLabels.push(
+        label
+    );
+    */
+
     saveTrainingData();
 
     //console.log(
@@ -470,6 +479,8 @@ async function app() {
                 }
 
                 await setupCamera();
+
+                loadTrainingData();
             };
     }
     document
@@ -1357,4 +1368,104 @@ async function importProject(
     console.log(
         "Project Imported!"
     );
+}
+
+function saveTrainingData() {
+
+    localStorage.setItem(
+        "trainingData",
+        JSON.stringify(
+            trainingData
+        )
+    );
+
+    localStorage.setItem(
+        "trainingLabels",
+        JSON.stringify(
+            trainingLabels
+        )
+    );
+
+    localStorage.setItem(
+        "trainingClassNames",
+        JSON.stringify(
+            trainingClassNames
+        )
+    );
+}
+
+function loadTrainingData() {
+
+    const data =
+        localStorage.getItem(
+            "trainingData"
+        );
+
+    const labels =
+        localStorage.getItem(
+            "trainingLabels"
+        );
+
+    const names =
+        localStorage.getItem(
+            "trainingClassNames"
+        );
+
+    if(
+        data &&
+        labels &&
+        names
+    ) {
+
+        trainingData =
+            JSON.parse(data);
+
+        trainingLabels =
+            JSON.parse(labels);
+
+        trainingClassNames =
+            JSON.parse(names);
+
+        console.log(
+            "Training data loaded"
+        );
+    }
+}
+
+function saveTrainingData() {
+
+    try {
+
+        localStorage.setItem(
+            "trainingData",
+            JSON.stringify(
+                trainingData
+            )
+        );
+
+        localStorage.setItem(
+            "trainingLabels",
+            JSON.stringify(
+                trainingLabels
+            )
+        );
+
+        localStorage.setItem(
+            "trainingClassNames",
+            JSON.stringify(
+                trainingClassNames
+            )
+        );
+
+        console.log(
+            "Training data saved"
+        );
+
+    } catch(error) {
+
+        console.error(
+            "Save failed:",
+            error
+        );
+    }
 }
