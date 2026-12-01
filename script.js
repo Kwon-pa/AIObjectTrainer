@@ -1132,49 +1132,20 @@ function cropROI() {
         videoRect.height;
 
     const sw =
-            roiRect.width
-            * scaleX;
+        roiRect.width
+        * scaleX;
 
     const sh =
-            roiRect.height
-            * scaleY;
+        roiRect.height
+        * scaleY;
 
     const sx =
-            (roiRect.left - videoRect.left)
-            * scaleX;
-
-    /*let sx;
-
-    if(currentCamera === "user") {
-
-        sx =
-            webcamElement.videoWidth -
-            (
-                (roiRect.left - videoRect.left)
-                * scaleX
-                +
-                sw
-            );
-
-    } else {
-
-        sx =
-            (roiRect.left - videoRect.left)
-            * scaleX;
-    }*/
-
-    /*const sx =
-            webcamElement.videoWidth -
-            (
-                (roiRect.left - videoRect.left)
-                * scaleX
-                +
-                sw
-            );*/
+        (roiRect.left - videoRect.left)
+        * scaleX;
 
     const sy =
-            (roiRect.top - videoRect.top)
-            * scaleY;
+        (roiRect.top - videoRect.top)
+        * scaleY;
 
     cropCtx.clearRect(
         0,
