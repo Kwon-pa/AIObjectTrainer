@@ -335,8 +335,6 @@ async function setupCamera() {
                 "scaleX(1)";
         }
 
-
-
         return new Promise(resolve => {
 
             webcamElement.onloadedmetadata =
@@ -1133,11 +1131,19 @@ function cropROI() {
         webcamElement.videoHeight /
         videoRect.height;
 
-    /*const sx =
-        (roiRect.left - videoRect.left)
-        * scaleX;*/
+    const sw =
+            roiRect.width
+            * scaleX;
 
-    let sx;
+    const sh =
+            roiRect.height
+            * scaleY;
+
+    const sx =
+            (roiRect.left - videoRect.left)
+            * scaleX;
+
+    /*let sx;
 
     if(currentCamera === "user") {
 
@@ -1155,15 +1161,7 @@ function cropROI() {
         sx =
             (roiRect.left - videoRect.left)
             * scaleX;
-    }
-
-    const sw =
-        roiRect.width
-        * scaleX;
-
-    const sh =
-        roiRect.height
-        * scaleY;
+    }*/
 
     /*const sx =
             webcamElement.videoWidth -
