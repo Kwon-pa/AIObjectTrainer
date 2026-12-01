@@ -438,38 +438,40 @@ async function app() {
         .getElementById("load")
         .onclick = loadModel;
 
-    document
-        .getElementById(
+    const cameraBtn =
+        document.getElementById(
             "switchCamera"
-        )
-        .onclick =
-        async () => {
+        );
 
-            currentCamera =
-                currentCamera ===
-                "user"
-                ?
-                "environment"
-                :
-                "user";
+    if(cameraBtn) {
 
-            const stream =
-                webcamElement.srcObject;
+        cameraBtn.onclick =
+            async () => {
 
-            if(stream) {
+                currentCamera =
+                    currentCamera ===
+                    "user"
+                    ?
+                    "environment"
+                    :
+                    "user";
 
-                stream
-                    .getTracks()
-                    .forEach(
-                        track =>
-                            track.stop()
-                    );
-            }
+                const stream =
+                    webcamElement.srcObject;
 
-            await setupCamera();
+                if(stream) {
 
-        };
+                    stream
+                        .getTracks()
+                        .forEach(
+                            track =>
+                                track.stop()
+                        );
+                }
 
+                await setupCamera();
+            };
+    }
     document
         .getElementById("addClass")
         .onclick = () => {
