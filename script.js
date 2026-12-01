@@ -6,7 +6,7 @@ let trainingLabels = [];
 let trainingClassNames = [];
 
 let currentCamera =
-    "user";
+    "environment";
 
 let labels = [
 
