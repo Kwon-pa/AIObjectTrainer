@@ -468,7 +468,7 @@ async function app() {
                     :
                     "user";
 
-                    f(currentCamera === "user") {
+                    if(currentCamera === "user") {
 
                         webcamElement.style.transform =
                             "scaleX(-1)";
