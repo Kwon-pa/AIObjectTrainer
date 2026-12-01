@@ -111,6 +111,27 @@ resizeHandle.addEventListener(
     }
 );
 
+resizeHandle.addEventListener(
+    "touchstart",
+    e => {
+
+        const touch =
+            e.touches[0];
+
+        resizing = true;
+
+        startSize =
+            roiBox.offsetWidth;
+
+        resizeStartX =
+            touch.pageX;
+
+        resizeStartY =
+            touch.pageY;
+
+        e.preventDefault();
+    }
+);
 
 roiBox.addEventListener(
     "mousedown",
@@ -123,8 +144,42 @@ roiBox.addEventListener(
     }
 );
 
+roiBox.addEventListener(
+    "touchstart",
+    e => {
+
+        const touch =
+            e.touches[0];
+
+        dragging = true;
+
+        const rect =
+            roiBox.getBoundingClientRect();
+
+        offsetX =
+            touch.clientX
+            - rect.left;
+
+        offsetY =
+            touch.clientY
+            - rect.top;
+
+        e.preventDefault();
+    }
+);
+
 document.addEventListener(
     "mouseup",
+    () => {
+
+        dragging = false;
+
+        resizing = false;
+    }
+);
+
+document.addEventListener(
+    "touchend",
     () => {
 
         dragging = false;
@@ -184,6 +239,65 @@ document.addEventListener(
 
             saveROI();
     }
+);
+
+document.addEventListener(
+    "touchmove",
+    e => {
+
+        const touch =
+            e.touches[0];
+
+        if(resizing) {
+
+            let dx =
+                touch.pageX
+                - resizeStartX;
+
+            let dy =
+                touch.pageY
+                - resizeStartY;
+
+            let size =
+                startSize
+                + Math.max(dx,dy);
+
+            if(size < 50)
+                size = 50;
+
+            roiBox.style.width =
+                size + "px";
+
+            roiBox.style.height =
+                size + "px";
+
+            roiSize = size;
+
+            return;
+        }
+
+        if(!dragging)
+            return;
+
+        roiBox.style.left =
+            (
+                touch.pageX
+                - roiBox.parentElement.offsetLeft
+                - offsetX
+            )
+            + "px";
+
+        roiBox.style.top =
+            (
+                touch.pageY
+                - roiBox.parentElement.offsetTop
+                - offsetY
+            )
+            + "px";
+
+        e.preventDefault();
+    },
+    { passive:false }
 );
 
 async function setupCamera() {
