@@ -188,19 +188,37 @@ document.addEventListener(
 
 async function setupCamera() {
 
-    const stream =
-        await navigator.mediaDevices.getUserMedia({
-            video:true
+    try {
+
+        alert("setupCamera start");
+
+        const stream =
+            await navigator.mediaDevices.getUserMedia({
+                video:true
+            });
+
+        alert("camera success");
+
+        webcamElement.srcObject = stream;
+
+        return new Promise(resolve => {
+
+            webcamElement.onloadedmetadata =
+                () => resolve();
+
         });
 
-    webcamElement.srcObject = stream;
+    } catch(error) {
 
-    return new Promise(resolve => {
+        alert(
+             "Camera Error : "
+             + error.name
+             + "\n"
+             + error.message
+        );
 
-        webcamElement.onloadedmetadata =
-            () => resolve();
-
-    });
+        console.error(error);
+    }
 }
 
 async function addExample(label) {
