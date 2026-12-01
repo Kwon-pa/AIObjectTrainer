@@ -715,11 +715,6 @@ async function predict() {
             const values =
                 await prediction.data();
 
-            //console.log(
-            //   values.length,
-            //   labels.length
-            //);
-
 
             let maxIndex = 0;
 
@@ -919,14 +914,6 @@ function createClassButton(name) {
             container.remove();
         };
 
-    //container.appendChild(
-    //    button
-    //);
-
-    //container.appendChild(
-    //    removeButton
-   // );
-
    container.appendChild(
        button
    );
@@ -1021,12 +1008,6 @@ resetButton.onclick =
         name
     );
 
-    // trainingClassNames =
-       //     trainingClassNames.filter(
-       //         className =>
-       //             className !== name
-       //     );
-
        const newTrainingData = [];
 
        const newTrainingLabels = [];
@@ -1063,26 +1044,6 @@ resetButton.onclick =
 
        trainingClassNames =
            newTrainingClassNames;
-
-       //console.log(
-       //    "AFTER LENGTH:",
-       //    trainingData.length,
-       //    trainingLabels.length,
-       //    trainingClassNames.length
-       //);
-
-       //console.log(
-       //    newTrainingData.length,
-       //    newTrainingLabels.length,
-       //    newTrainingClassNames.length
-       //);
-
-
-        //console.log(
-        //    "AFTER RESET",
-        //    trainingClassNames
-        //);
-
     };
 
    const defaultClasses = [
@@ -1147,24 +1108,6 @@ function cropROI() {
         (roiRect.top - videoRect.top)
         * scaleY;
 
-    /*cropCtx.clearRect(
-        0,
-        0,
-        224,
-        224
-    );
-
-    cropCtx.drawImage(
-        webcamElement,
-        sx,
-        sy,
-        sw,
-        sh,
-        0,
-        0,
-        224,
-        224
-    );*/
 
     cropCtx.clearRect(
         0,
@@ -1173,21 +1116,6 @@ function cropROI() {
         224
     );
 
-    /*cropCtx.save();
-
-    if(currentCamera === "user") {
-
-        cropCtx.translate(
-            224,
-            0
-        );
-
-        cropCtx.scale(
-            -1,
-            1
-        );
-    }*/
-
     cropCtx.drawImage(
         webcamElement,
         sx,
@@ -1199,8 +1127,6 @@ function cropROI() {
         224,
         224
     );
-
-    //cropCtx.restore();
 
     return cropCanvas;
 }
