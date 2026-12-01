@@ -5,8 +5,6 @@ body{
 
 video{
     border:2px solid black;
-
-    transform: scaleX(-1);
 }
 
 #cameraContainer{

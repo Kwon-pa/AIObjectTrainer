@@ -465,6 +465,17 @@ async function app() {
                     :
                     "user";
 
+                    if(currentCamera === "user") {
+
+                        webcamElement.style.transform =
+                            "scaleX(-1)";
+
+                    } else {
+
+                        webcamElement.style.transform =
+                            "scaleX(1)";
+                    }
+
                 const stream =
                     webcamElement.srcObject;
 
