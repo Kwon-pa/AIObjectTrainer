@@ -478,6 +478,8 @@ async function app() {
                         webcamElement.style.transform =
                             "scaleX(1)";
                     }*/
+                webcamElement.style.transform =
+                    "scaleX(1)";
 
                 const stream =
                     webcamElement.srcObject;
