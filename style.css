@@ -71,14 +71,10 @@ video{
 }
 
 button,
-#newClass {
+input[type="text"],
+input[type="file"] {
 
     height: 30px;
 
     box-sizing: border-box;
-}
-
-#loadModel {
-
-    height: 30px;
 }
