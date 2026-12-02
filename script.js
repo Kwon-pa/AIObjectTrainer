@@ -1139,7 +1139,7 @@ function saveROI() {
     );
 }
 
-function saveTrainingData() {
+/*function saveTrainingData() {
 
     localStorage.setItem(
         "trainingData",
@@ -1172,7 +1172,7 @@ function saveTrainingData() {
     console.log(
         "Training Data Saved!"
     );
-}
+}*/
 
 /*function loadTrainingData() {
 
@@ -1472,7 +1472,7 @@ function loadTrainingData() {
     }
 }
 
-function saveTrainingData() {
+/*function saveTrainingData() {
 
     try {
 
@@ -1508,4 +1508,42 @@ function saveTrainingData() {
             error
         );
     }
+}*/
+function saveTrainingData() {
+
+    try {
+
+        localStorage.setItem(
+            "trainingData",
+            JSON.stringify(trainingData)
+        );
+
+        localStorage.setItem(
+            "trainingLabels",
+            JSON.stringify(trainingLabels)
+        );
+
+        localStorage.setItem(
+            "trainingClassNames",
+            JSON.stringify(trainingClassNames)
+        );
+
+        localStorage.setItem(
+            "counts",
+            JSON.stringify(counts)
+        );
+
+        console.log(
+            "Training data saved"
+        );
+
+    } catch(error) {
+
+        console.error(
+            "Save failed:",
+            error
+        );
+    }
 }
+
+
