@@ -1139,91 +1139,6 @@ function saveROI() {
     );
 }
 
-/*function saveTrainingData() {
-
-    localStorage.setItem(
-        "trainingData",
-        JSON.stringify(
-            trainingData
-        )
-    );
-
-    localStorage.setItem(
-        "trainingLabels",
-        JSON.stringify(
-            trainingLabels
-        )
-    );
-
-    localStorage.setItem(
-        "trainingClassNames",
-        JSON.stringify(
-            trainingClassNames
-        )
-    );
-
-    localStorage.setItem(
-        "counts",
-        JSON.stringify(
-            counts
-        )
-    );
-
-    console.log(
-        "Training Data Saved!"
-    );
-}*/
-
-/*function loadTrainingData() {
-
-    const savedData =
-        localStorage.getItem(
-            "trainingData"
-        );
-
-    const savedLabels =
-        localStorage.getItem(
-            "trainingLabels"
-        );
-
-    const savedClassNames =
-        localStorage.getItem(
-            "trainingClassNames"
-        );
-
-    const savedCounts =
-        localStorage.getItem(
-            "counts"
-        );
-
-    if(savedData) {
-
-        trainingData =
-            JSON.parse(
-                savedData
-            );
-
-        trainingLabels =
-            JSON.parse(
-                savedLabels
-            );
-
-        trainingClassNames =
-            JSON.parse(
-                savedClassNames
-            );
-
-        counts =
-            JSON.parse(
-                savedCounts
-            );
-
-        console.log(
-            "Training Data Loaded!"
-        );
-    }
-}*/
-
 function exportProject() {
 
     const project = {
@@ -1341,73 +1256,6 @@ async function importProject(
     );
 }
 
-/*function saveTrainingData() {
-
-    localStorage.setItem(
-        "trainingData",
-        JSON.stringify(
-            trainingData
-        )
-    );
-
-    localStorage.setItem(
-        "trainingLabels",
-        JSON.stringify(
-            trainingLabels
-        )
-    );
-
-    localStorage.setItem(
-        "trainingClassNames",
-        JSON.stringify(
-            trainingClassNames
-        )
-    );
-}*/
-
-/*function loadTrainingData() {
-
-    const data =
-        localStorage.getItem(
-            "trainingData"
-        );
-
-    const labels =
-        localStorage.getItem(
-            "trainingLabels"
-        );
-
-    const names =
-        localStorage.getItem(
-            "trainingClassNames"
-        );
-
-    if(
-        data &&
-        labels &&
-        names
-    ) {
-
-        trainingData =
-            JSON.parse(data);
-
-        trainingLabels =
-            JSON.parse(labels);
-
-        trainingClassNames =
-            JSON.parse(names);
-
-        console.log(
-                    "LOADED COUNTS",
-                    counts
-                );
-
-        console.log(
-            "Training data loaded"
-        );
-    }
-}*/
-
 function loadTrainingData() {
 
     const data =
@@ -1472,43 +1320,6 @@ function loadTrainingData() {
     }
 }
 
-/*function saveTrainingData() {
-
-    try {
-
-        localStorage.setItem(
-            "trainingData",
-            JSON.stringify(
-                trainingData
-            )
-        );
-
-        localStorage.setItem(
-            "trainingLabels",
-            JSON.stringify(
-                trainingLabels
-            )
-        );
-
-        localStorage.setItem(
-            "trainingClassNames",
-            JSON.stringify(
-                trainingClassNames
-            )
-        );
-
-        console.log(
-            "Training data saved"
-        );
-
-    } catch(error) {
-
-        console.error(
-            "Save failed:",
-            error
-        );
-    }
-}*/
 function saveTrainingData() {
 
     try {
