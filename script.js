@@ -63,9 +63,6 @@ const cropCanvas =
         "cropCanvas"
     );
 
-    console.log(cropCanvas.width);
-    console.log(cropCanvas.height);
-
 const cropCtx =
     cropCanvas.getContext("2d");
 
@@ -1069,7 +1066,7 @@ resetButton.onclick =
 
 function cropROI() {
 
-    console.log("cropROI NEW");
+    // console.log("CROP RUN");
 
     const roiRect =
         roiBox.getBoundingClientRect();
@@ -1093,40 +1090,14 @@ function cropROI() {
         roiRect.height
         * scaleY;
 
-    //const sx =
-    //    (roiRect.left - videoRect.left)
-    //    * scaleX;
-
-    /*let sx;
-
-    if(currentCamera === "user") {
-
-        sx =
-            webcamElement.videoWidth
-            -
-            ((roiRect.right - videoRect.left)
-            * scaleX);
-
-    } else {
-
-        sx =
-            (roiRect.left - videoRect.left)
-            * scaleX;
-    }
+    const sx =
+        (roiRect.left - videoRect.left)
+        * scaleX;
 
     const sy =
         (roiRect.top - videoRect.top)
-        * scaleY;*/
+        * scaleY;
 
-    const sx =
-        roiBox.offsetLeft * scaleX;
-
-    const sy =
-        roiBox.offsetTop * scaleY;
-
-    console.log("videoWidth =", webcamElement.videoWidth);
-    console.log("sx =", sx);
-    console.log("sw =", sw);
 
     cropCtx.clearRect(
         0,
