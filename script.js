@@ -1076,7 +1076,7 @@ resetButton.onclick =
 
 function cropROI() {
 
-    // console.log("CROP RUN");
+    console.log("cropROI NEW");
 
     const roiRect =
         roiBox.getBoundingClientRect();
