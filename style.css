@@ -72,7 +72,8 @@ video{
 
 button {
 
-    padding: 1px 6px;
+    padding-top: 0px;
+    padding-bottom: 0px;
 }
 
 /*button,
