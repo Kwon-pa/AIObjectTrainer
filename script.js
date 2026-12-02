@@ -1112,17 +1112,6 @@ function cropROI() {
             webcamElement.videoWidth
             - sx
             - sw;
-    };
-
-    /*if(currentCamera === "user") {
-
-        webcamElement.style.transform =
-            "scaleX(-1)";
-
-    } else {
-
-        webcamElement.style.transform =
-            "scaleX(1)";
     }
 
     const sy =
@@ -1136,62 +1125,48 @@ function cropROI() {
         224
     );
 
-    cropCtx.drawImage(
-        webcamElement,
-        sx,
-        sy,
-        sw,
-        sh,
-        0,
-        0,
-        224,
-        224
-    );*/
-/*if(currentCamera === "user") {
+    if(currentCamera === "user") {
 
-    cropCtx.save();
+        cropCtx.save();
 
-    cropCtx.translate(
-        224,
-        0
-    );
+        cropCtx.translate(
+            224,
+            0
+        );
 
-    cropCtx.scale(
-        -1,
-        1
-    );
+        cropCtx.scale(
+            -1,
+            1
+        );
 
-    cropCtx.drawImage(
-        webcamElement,
-        sx,
-        sy,
-        sw,
-        sh,
-        0,
-        0,
-        224,
-        224
-    );
+        cropCtx.drawImage(
+            webcamElement,
+            sx,
+            sy,
+            sw,
+            sh,
+            0,
+            0,
+            224,
+            224
+        );
 
-    cropCtx.restore();
+        cropCtx.restore();
 
-} else {
+    } else {
 
-    cropCtx.drawImage(
-        webcamElement,
-        sx,
-        sy,
-        sw,
-        sh,
-        0,
-        0,
-        224,
-        224
-    );
-}
-    cropCtx.fillStyle = "yellow";
-    cropCtx.font = "40px Arial";
-    cropCtx.fillText("R", 80, 120);*/
+        cropCtx.drawImage(
+            webcamElement,
+            sx,
+            sy,
+            sw,
+            sh,
+            0,
+            0,
+            224,
+            224
+        );
+    }
 
     return cropCanvas;
 }
