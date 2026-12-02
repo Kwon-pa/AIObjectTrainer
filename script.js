@@ -1100,24 +1100,19 @@ function cropROI() {
         roiRect.height
         * scaleY;
 
-    let sx;
+    const sx =
+        (roiRect.left - videoRect.left)
+        * scaleX;
 
     if(currentCamera === "user") {
 
-        sx =
-            webcamElement.videoWidth -
-            (
-                (roiRect.left - videoRect.left)
-                * scaleX
-                +
-                sw
-            );
+        webcamElement.style.transform =
+            "scaleX(-1)";
 
     } else {
 
-        sx =
-            (roiRect.left - videoRect.left)
-            * scaleX;
+        webcamElement.style.transform =
+            "scaleX(1)";
     }
 
     const sy =
