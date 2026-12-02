@@ -1398,6 +1398,11 @@ function loadTrainingData() {
             JSON.parse(names);
 
         console.log(
+                    "LOADED COUNTS",
+                    counts
+                );
+
+        console.log(
             "Training data loaded"
         );
     }
