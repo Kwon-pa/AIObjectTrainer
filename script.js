@@ -1178,11 +1178,10 @@ if(currentCamera === "user") {
         224,
         224
     );
-cropCtx.fillStyle = "yellow";
-cropCtx.font = "40px Arial";
-cropCtx.fillText("R", 80, 120);
-
 }
+    cropCtx.fillStyle = "yellow";
+    cropCtx.font = "40px Arial";
+    cropCtx.fillText("R", 80, 120);
 
     return cropCanvas;
 }
