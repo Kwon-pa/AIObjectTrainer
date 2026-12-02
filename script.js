@@ -1104,7 +1104,7 @@ function cropROI() {
         (roiRect.left - videoRect.left)
         * scaleX;
 
-    if(currentCamera === "user") {
+    /*if(currentCamera === "user") {
 
         webcamElement.style.transform =
             "scaleX(-1)";
@@ -1136,7 +1136,49 @@ function cropROI() {
         0,
         224,
         224
+    );*/
+if(currentCamera === "user") {
+
+    cropCtx.save();
+
+    cropCtx.translate(
+        224,
+        0
     );
+
+    cropCtx.scale(
+        -1,
+        1
+    );
+
+    cropCtx.drawImage(
+        webcamElement,
+        sx,
+        sy,
+        sw,
+        sh,
+        0,
+        0,
+        224,
+        224
+    );
+
+    cropCtx.restore();
+
+} else {
+
+    cropCtx.drawImage(
+        webcamElement,
+        sx,
+        sy,
+        sw,
+        sh,
+        0,
+        0,
+        224,
+        224
+    );
+}
 
     return cropCanvas;
 }
