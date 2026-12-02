@@ -1112,7 +1112,7 @@ function cropROI() {
             webcamElement.videoWidth
             - sx
             - sw;
-    }
+    };
 
     /*if(currentCamera === "user") {
 
