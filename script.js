@@ -1103,21 +1103,9 @@ function cropROI() {
         roiRect.height
         * scaleY;
 
-    //const sx =
-    //    (roiRect.left - videoRect.left)
-    //    * scaleX;
-
-    let sx =
+    const sx =
         (roiRect.left - videoRect.left)
         * scaleX;
-
-    if(currentCamera === "user") {
-
-        sx =
-            webcamElement.videoWidth
-            - sx
-            - sw;
-    }
 
     const sy =
         (roiRect.top - videoRect.top)
@@ -1130,38 +1118,17 @@ function cropROI() {
         224
     );
 
-    if(currentCamera === "user") {
-
-        cropCtx.save();
-
-        cropCtx.drawImage(
-            webcamElement,
-            sx,
-            sy,
-            sw,
-            sh,
-            0,
-            0,
-            224,
-            224
-        );
-
-        cropCtx.restore();
-
-    } else {
-
-        cropCtx.drawImage(
-            webcamElement,
-            sx,
-            sy,
-            sw,
-            sh,
-            0,
-            0,
-            224,
-            224
-        );
-    }
+    cropCtx.drawImage(
+        webcamElement,
+        sx,
+        sy,
+        sw,
+        sh,
+        0,
+        0,
+        224,
+        224
+    );
 
     return cropCanvas;
 }
