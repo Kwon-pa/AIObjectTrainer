@@ -324,19 +324,9 @@ async function setupCamera() {
 
         webcamElement.srcObject = stream;
 
-        //webcamElement.style.transform =
-        //    "scaleX(1)";
+        webcamElement.style.transform =
+            "scaleX(1)";
 
-        if(currentCamera === "user") {
-
-            webcamElement.style.transform =
-                "scaleX(-1)";
-
-        } else {
-
-            webcamElement.style.transform =
-                "scaleX(1)";
-        }
 
         return new Promise(resolve => {
 
