@@ -1100,9 +1100,19 @@ function cropROI() {
         roiRect.height
         * scaleY;
 
-    const sx =
+    /*const sx =
+        (roiRect.left - videoRect.left)
+        * scaleX;*/
+    let sx =
         (roiRect.left - videoRect.left)
         * scaleX;
+
+    if(currentCamera === "user") {
+        sx =
+            webcamElement.videoWidth
+            - sx
+            - sw;
+    }
 
     /*if(currentCamera === "user") {
 
@@ -1137,7 +1147,7 @@ function cropROI() {
         224,
         224
     );*/
-if(currentCamera === "user") {
+/*if(currentCamera === "user") {
 
     cropCtx.save();
 
@@ -1181,7 +1191,7 @@ if(currentCamera === "user") {
 }
     cropCtx.fillStyle = "yellow";
     cropCtx.font = "40px Arial";
-    cropCtx.fillText("R", 80, 120);
+    cropCtx.fillText("R", 80, 120);*/
 
     return cropCanvas;
 }
