@@ -1076,9 +1076,10 @@ resetButton.onclick =
         );
 }
 
+
 function cropROI() {
 
-    // console.log("CROP RUN");
+    console.log("cropROI NEW");
 
     const roiRect =
         roiBox.getBoundingClientRect();
@@ -1110,7 +1111,6 @@ function cropROI() {
         (roiRect.top - videoRect.top)
         * scaleY;
 
-
     cropCtx.clearRect(
         0,
         0,
@@ -1118,17 +1118,49 @@ function cropROI() {
         224
     );
 
-    cropCtx.drawImage(
-        webcamElement,
+    if(currentCamera === "user") {
+
+        cropCtx.save();
+
+        cropCtx.drawImage(
+            webcamElement,
+            sx,
+            sy,
+            sw,
+            sh,
+            -224,
+            0,
+            224,
+            224
+        );
+
+        cropCtx.restore();
+
+    } else {
+
+    console.log(
+        "sx:",
         sx,
+        "sy:",
         sy,
+        "sw:",
         sw,
-        sh,
-        0,
-        0,
-        224,
-        224
+        "sh:",
+        sh
     );
+
+        cropCtx.drawImage(
+            webcamElement,
+            sx,
+            sy,
+            sw,
+            sh,
+            0,
+            0,
+            224,
+            224
+        );
+    }
 
     return cropCanvas;
 }
