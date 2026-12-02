@@ -1341,7 +1341,7 @@ async function importProject(
     );
 }
 
-function saveTrainingData() {
+/*function saveTrainingData() {
 
     localStorage.setItem(
         "trainingData",
@@ -1363,7 +1363,7 @@ function saveTrainingData() {
             trainingClassNames
         )
     );
-}
+}*/
 
 /*function loadTrainingData() {
 
