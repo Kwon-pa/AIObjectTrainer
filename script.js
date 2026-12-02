@@ -1174,7 +1174,7 @@ function saveTrainingData() {
     );
 }
 
-function loadTrainingData() {
+/*function loadTrainingData() {
 
     const savedData =
         localStorage.getItem(
@@ -1222,7 +1222,7 @@ function loadTrainingData() {
             "Training Data Loaded!"
         );
     }
-}
+}*/
 
 function exportProject() {
 
@@ -1365,7 +1365,7 @@ function saveTrainingData() {
     );
 }
 
-function loadTrainingData() {
+/*function loadTrainingData() {
 
     const data =
         localStorage.getItem(
@@ -1401,6 +1401,70 @@ function loadTrainingData() {
                     "LOADED COUNTS",
                     counts
                 );
+
+        console.log(
+            "Training data loaded"
+        );
+    }
+}*/
+
+function loadTrainingData() {
+
+    const data =
+        localStorage.getItem(
+            "trainingData"
+        );
+
+    const labelsData =
+        localStorage.getItem(
+            "trainingLabels"
+        );
+
+    const names =
+        localStorage.getItem(
+            "trainingClassNames"
+        );
+
+    const savedCounts =
+        localStorage.getItem(
+            "counts"
+        );
+
+    if(
+        data &&
+        labelsData &&
+        names &&
+        savedCounts
+    ) {
+
+        trainingData =
+            JSON.parse(data);
+
+        trainingLabels =
+            JSON.parse(labelsData);
+
+        trainingClassNames =
+            JSON.parse(names);
+
+        counts =
+            JSON.parse(savedCounts);
+
+        let text = "";
+
+        for(const label of labels) {
+
+            text +=
+                `${label}:${counts[label]}\n`;
+        }
+
+        document.getElementById(
+            "counts"
+        ).innerText = text;
+
+        console.log(
+            "LOADED COUNTS",
+            counts
+        );
 
         console.log(
             "Training data loaded"
