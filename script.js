@@ -415,6 +415,28 @@ async function addExample(label) {
 
 async function app() {
 
+    if(
+        "serviceWorker" in navigator
+    ) {
+
+        navigator.serviceWorker
+            .register(
+                "./service-worker.js"
+            )
+            .then(() => {
+
+                console.log(
+                    "SW Registered"
+                );
+
+            })
+            .catch(err => {
+
+                console.error(err);
+
+            });
+    }
+
     await setupCamera();
 
     loadTrainingData();
