@@ -1118,6 +1118,10 @@ function cropROI() {
         (roiRect.top - videoRect.top)
         * scaleY;
 
+    console.log("videoWidth =", webcamElement.videoWidth);
+    console.log("sx =", sx);
+    console.log("sw =", sw);
+
     cropCtx.clearRect(
         0,
         0,
