@@ -74,7 +74,7 @@ button,
 input[type="text"],
 input[type="file"] {
 
-    height: 50px;
+    height: 80px;
 
     box-sizing: border-box;
 }
