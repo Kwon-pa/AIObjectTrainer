@@ -70,19 +70,11 @@ video{
     padding: 4px 8px;
 }
 
-button {
-    padding: 1px 6px;
-}
+button,
+input[type="text"],
+input[type="file"] {
 
-/*button,
-#newClass {
-
-    height: 30px;
+    height: 35px;
 
     box-sizing: border-box;
 }
-
-#loadModel {
-
-    height: 30px;
-}*/
