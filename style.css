@@ -67,14 +67,14 @@ video{
 
 #classButtons button {
     margin: 2px;
-    padding: 4px 8px;
+    padding: 1px 8px;
 }
 
 button,
 input[type="text"],
 input[type="file"] {
 
-    padding: 4px 8px;
+    padding: 1px 8px;
 
     box-sizing: border-box;
 }
